@@ -1,0 +1,6 @@
+{
+  "name": "Svara Wellness",
+  "description": "Panduan lengkap dan artikel SEO tinggi mengenai teknik pijat tubuh ke tubuh (body to body massage), manfaat kesehatan, panduan minyak alami, serta etika massage spa profesional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
