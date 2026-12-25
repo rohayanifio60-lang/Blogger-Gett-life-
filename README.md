@@ -18,7 +18,7 @@ Situs ini dibangun sebagai aplikasi statis menggunakan **React**, **Vite**, **Ty
 - `public/CNAME` — Mengikat custom domain `blooger.gettlife.my.id` secara otomatis ke GitHub Pages.
 - `public/.nojekyll` — Mencegah GitHub Pages memproses folder aset dengan Jekyll.
 - `.github/workflows/deploy.yml` — Workflow GitHub Actions yang menjalankan pemeriksaan tipe, `npm run build`, menyalin fallback `404.html`, memverifikasi `CNAME` serta gambar, lalu mempublikasikan folder `dist/` ke GitHub Pages.
-- `vite.config.ts` — Menggunakan `base: '/'` untuk custom domain serta menyalin `src/assets` ke `dist/src/assets` agar seluruh gambar tampil sempurna di produksi.
+- `vite.config.ts` — Menggunakan `base: './'` agar aset bekerja baik di custom domain maupun subpath GitHub Pages, serta menyalin `src/assets` ke `dist/src/assets`.
 
 ## Menjalankan di Komputer Lokal
 
@@ -44,21 +44,22 @@ npm run preview  # Pratinjau hasil build produksi
 1. **Push kode ke GitHub** (branch `main` atau `master`).
 2. **Aktifkan GitHub Pages** di repositori:
    - Buka **Settings → Pages**.
-   - Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
+   - Pada bagian **Build and deployment → Source**, **WAJIB pilih `GitHub Actions`** (jangan pilih *Deploy from a branch*, karena itu akan menampilkan layar putih kosong).
 3. **Atur DNS di penyedia domain `gettlife.my.id`** (misalnya Cloudflare atau panel registrar Anda):
    - Tambahkan record **CNAME**:
      - **Name / Host**: `blooger`
      - **Target / Value**: `<username-github-anda>.github.io`
-     - **Proxy status** (jika memakai Cloudflare): sebaiknya set ke **DNS only** terlebih dahulu saat verifikasi SSL pertama kali, lalu aktifkan kembali bila sertifikat HTTPS sudah terbit.
+     - **Proxy status** (jika memakai Cloudflare): set ke **DNS only** saat verifikasi SSL pertama kali, lalu aktifkan kembali bila sertifikat HTTPS sudah terbit.
 4. **Jalankan Workflow Deploy**:
    - Workflow `.github/workflows/deploy.yml` berjalan otomatis setiap ada *push* ke `main`/`master`, atau dapat dijalankan manual dari tab **Actions → Deploy to GitHub Pages → Run workflow**.
 5. **Verifikasi Custom Domain & HTTPS**:
    - Kembali ke **Settings → Pages**.
-   - Pastikan **Custom domain** sudah terisi `blooger.gettlife.my.id` (otomatis terbaca dari `public/CNAME`).
+   - Pastikan **Custom domain** tertulis tepat `blooger.gettlife.my.id` (tanpa `www.`, otomatis terbaca dari `public/CNAME`).
    - Setelah DNS aktif, centang **Enforce HTTPS**.
    - Situs akan langsung dapat diakses di `https://blooger.gettlife.my.id`.
 
-## Catatan
+## Mengatasi Layar Blank Putih
 
-- Pastikan ejaan subdomain DNS (`blooger.gettlife.my.id`) sama persis dengan isi file `public/CNAME`.
-- Apabila gambar atau perubahan terbaru belum muncul setelah *push*, cek status build di tab **Actions** dan lakukan *hard refresh* (`Ctrl+Shift+R` / `Cmd+Shift+R`) pada peramban.
+- **Paling sering terjadi**: Di **Settings → Pages**, opsi **Source** masih terset ke **Deploy from a branch**. Ubah menjadi **GitHub Actions**, lalu buka tab **Actions** dan pastikan workflow **Deploy to GitHub Pages** berstatus hijau (centang).
+- **Ejaan custom domain**: Jangan campur `www.blooger.gettlife.my.id` dengan `blooger.gettlife.my.id` — gunakan satu nama saja yang sama persis dengan record DNS CNAME dan `public/CNAME`.
+- **Cache browser**: Setelah deploy hijau, lakukan *hard refresh* (`Ctrl+Shift+R` / `Cmd+Shift+R`).

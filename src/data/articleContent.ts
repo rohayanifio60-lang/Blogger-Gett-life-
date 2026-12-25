@@ -95,28 +95,28 @@ export const ARTICLE_DATA: ArticleData = {
   updatedDate: 'Diperbarui 23 Desember 2026',
 
   heroImage: {
-    src: '/src/assets/images/hero_spa_sanctuary_1798067138372.jpg',
+    src: './src/assets/images/hero_spa_sanctuary_1798067138372.jpg',
     alt: 'Ruang perawatan massage spa mewah dengan ranjang kayu jati berlapis linen gading, mangkuk keramik berisi minyak botani hangat, dan cahaya matahari pagi alami',
     caption:
       'Suasana ruang massage spa modern dengan pencahayaan alami dan material organik untuk mendukung ketenangan sistem saraf sebelum terapi body to body.',
     figureNumber: 'Fig. 1',
   },
   oilImage: {
-    src: '/src/assets/images/botanical_massage_oil_1798067137686.jpg',
+    src: './src/assets/images/botanical_massage_oil_1798067137686.jpg',
     alt: 'Botol kaca amber berisi minyak pijat alami, batu basal hangat, handuk katun organik, dan daun kayu putih di atas batu travertine',
     caption:
       'Pemilihan minyak botani hangat berbahan dasar jojoba, almond, atau gel rumput laut menentukan kelancaran ritme dalam sesi body to body.',
     figureNumber: 'Fig. 2',
   },
   ritualImage: {
-    src: '/src/assets/images/wellness_tea_ritual_1798067140412.jpg',
+    src: './src/assets/images/wellness_tea_ritual_1798067140412.jpg',
     alt: 'Cangkir keramik berisi teh jahe dan serai hangat di atas baki kayu jati bersama jubah linen dan lilin lebah yang menyala tenang',
     caption:
       'Ritual pasca-terapi berupa teh herbal hangat dan istirahat hening membantu mempertahankan manfaat relaksasi seusai kunjungan ke massage spa.',
     figureNumber: 'Fig. 3',
   },
   etiquetteImage: {
-    src: '/src/assets/images/aromatherapy_linen_table_1798067139046.jpg',
+    src: './src/assets/images/aromatherapy_linen_table_1798067139046.jpg',
     alt: 'Tumpukan handuk katun waffle bersih berwarna krem, vas keramik berisi kamomil dan lavender kering, serta alat pijat kayu halus di ruang spa',
     caption:
       'Standar higienitas linen sekali ganti dan kebersihan perlengkapan menjadi penanda utama layanan massage spa profesional.',

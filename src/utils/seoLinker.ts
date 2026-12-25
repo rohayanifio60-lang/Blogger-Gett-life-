@@ -34,24 +34,34 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-const NO_BOUNDARY_PHRASES = [
+const NO_BOUNDARY_SET = new Set<string>([
   '身体对身体按摩',
   'ボディ・トゥ・ボディ',
   '바디 투 바디',
-] as const;
+]);
 
-const BOUNDARY_PHRASES = TARGET_PHRASES.filter(
-  (phrase) => !(NO_BOUNDARY_PHRASES as readonly string[]).includes(phrase),
-);
+let WORD_CHAR_RE: RegExp;
+try {
+  WORD_CHAR_RE = new RegExp('[\\p{L}\\p{N}]', 'u');
+} catch {
+  WORD_CHAR_RE = /[A-Za-z0-9\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF]/;
+}
+
+function isWordChar(ch: string | undefined): boolean {
+  if (!ch) return false;
+  return WORD_CHAR_RE.test(ch);
+}
 
 const PHRASE_PATTERN = new RegExp(
-  `${NO_BOUNDARY_PHRASES.map(escapeRegex).join('|')}|(?<![\\p{L}\\p{N}])(?:${BOUNDARY_PHRASES.map(escapeRegex).join('|')})(?![\\p{L}\\p{N}])`,
-  'giu',
+  TARGET_PHRASES.map(escapeRegex).join('|'),
+  'gi',
 );
 
 /**
  * Splits plain text into plain and linked segments for every occurrence of
  * target phrases ("body to body", "body-to-body", "massage spa", etc.).
+ * Uses JS boundary checks instead of regex lookbehind for full compatibility
+ * with older Safari and Android WebView browsers.
  */
 export function splitWithBacklinks(
   text: string,
@@ -68,6 +78,13 @@ export function splitWithBacklinks(
   while ((match = PHRASE_PATTERN.exec(text)) !== null) {
     const start = match.index;
     const matchedText = match[0];
+    const end = start + matchedText.length;
+
+    const needsBoundary = !NO_BOUNDARY_SET.has(matchedText.toLowerCase());
+    if (needsBoundary && (isWordChar(text[start - 1]) || isWordChar(text[end]))) {
+      PHRASE_PATTERN.lastIndex = start + 1;
+      continue;
+    }
 
     if (start > lastIndex) {
       segments.push({
@@ -82,7 +99,7 @@ export function splitWithBacklinks(
       href: url,
     });
 
-    lastIndex = start + matchedText.length;
+    lastIndex = end;
   }
 
   if (lastIndex < text.length) {
